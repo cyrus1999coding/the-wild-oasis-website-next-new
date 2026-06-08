@@ -1,7 +1,10 @@
+import Navigation from "../components/Navigation";
+
 export default function Page() {
   return (
     <div>
-      <h1 className="bg-amber-200">Cabins page</h1>
+      <h1>Cabins page</h1>
+      <Navigation />
     </div>
-  )
+  );
 }
