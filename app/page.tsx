@@ -1,3 +1,3 @@
 export default function Page() {
-  return <h1>Hello Next!</h1>;
+  return <h1>This is wild oasis welcome to the paradise.</h1>;
 }
