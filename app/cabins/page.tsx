@@ -1,4 +1,6 @@
 // import { User } from "./types";
+// 👇 GPT : myself → making the Rout Dynamic from Static
+// export const dynamic = "force-dynamic";
 
 import Counter from "../components/Counter";
 
@@ -30,7 +32,13 @@ export interface User {
 }
 
 export default async function Page() {
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+
   const res = await fetch("https://jsonplaceholder.typicode.com/users");
+  // const res = await fetch(
+  // "https://jsonplaceholder.typicode.com/users",
+  // { cache: "no-store" }
+  // );
   const data: User[] = await res.json();
 
   // Cross Server-Client Bridge with some Data .
