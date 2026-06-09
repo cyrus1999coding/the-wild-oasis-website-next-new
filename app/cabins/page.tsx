@@ -1,5 +1,7 @@
 // import { User } from "./types";
 
+import Counter from "../components/Counter";
+
 // You can also infer the type automatically from your sample object with:
 // type User = (typeof users)[number];
 
@@ -29,9 +31,10 @@ export interface User {
 
 export default async function Page() {
   const res = await fetch("https://jsonplaceholder.typicode.com/users");
-  // const data: User[] = res.json();
   const data: User[] = await res.json();
-  // const data = (await res.json()) as User[];
+
+  // Cross Server-Client Bridge with some Data .
+  // fetch Data in Server Component and pass it as Prop to CLient Component .
 
   console.log(data);
 
@@ -41,6 +44,8 @@ export default async function Page() {
       {data.map((user) => (
         <li key={user.id}>{user.name}</li>
       ))}
+
+      <Counter users={data} />
     </div>
   );
 }

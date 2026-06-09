@@ -1,3 +1,5 @@
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+
 import Logo from "./components/Logo";
 import Navigation from "./components/Navigation";
 
@@ -13,12 +15,16 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <header>
-          <Logo />
-          <Navigation />
-        </header>
-        <main>{children}</main>
-        <footer>Copyright by The Wild Oasis</footer>
+        <AppRouterCacheProvider>
+          <header>
+            <Logo />
+            <Navigation />
+          </header>
+          
+          <main>{children}</main>
+          
+          <footer>Copyright by The Wild Oasis</footer>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );
