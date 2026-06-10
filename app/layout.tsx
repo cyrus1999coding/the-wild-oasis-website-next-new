@@ -1,7 +1,7 @@
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 
-import Logo from "./components/Logo";
-import Navigation from "./components/Navigation";
+import Logo from "@/app/_components/Logo";
+import Navigation from "@/app/_components/Navigation";
 
 export const metadata = {
   title: "The Wild Oasis",
@@ -20,9 +20,9 @@ export default function RootLayout({
             <Logo />
             <Navigation />
           </header>
-          
+
           <main>{children}</main>
-          
+
           <footer>Copyright by The Wild Oasis</footer>
         </AppRouterCacheProvider>
       </body>
