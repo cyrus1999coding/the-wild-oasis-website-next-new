@@ -127,3 +127,84 @@ What are React Server Component `RSC` ?
 | “Disappearing code” concept: Server Components don’t ship JavaScript to the browser, reducing bundle size. You can safely use large server-only libraries without impacting frontend performance.                                 | Server Components can only be used inside frameworks (like Next.js), not in plain React setups.                                          |
 | Better performance: fewer client-side waterfalls, more efficient data fetching, and streaming responses.                                                                                                                          |                                                                                                                                          |
 | Server Components are simpler in terms of runtime behavior: no state, no effects, no stale closures, no memoization concerns.                                                                                                     |                                                                                                                                          |
+
+# RSC vs. SSR How are They Related (RSC – Part 3)
+
+⛔ `Serer-Side Rendering` and `React Server Components` are not the same thing  
+✅ They do Interact with each other we wanna find our how
+
+## Reveiw: Server-Side Rendering (SSR)
+
+🔑 `SSR` at `Runtime` where HTML is generated for `each incoming Request` which is also called  
+🔑 `Dynamic SSR` .
+
+When we want to render HTML from the React App on the `Server` as always  
+We `start as always from a Component Tree` .  
+This `Tree then be rendered in Virtual DOM` and from there to the HTML ready to be shipped to the `Client` ( Users Browser ) .  
+So we can say `SSR` just take this `React Component Tree` `Render it as HTML` and sent that  
+`HTML` to the Browser .  
+Beside the `HTML` The `React Bundle` which `contains React Itself`, Plus `the Component Tree`  
+Will also need to be send to the Browser so that the HMTL then can be `Hydrated` ( adding back `interactivity to the HTML` )
+
+🚩 With the onlt difference that the `DOM` has been `generated on the Server` and not the `Client` .
+
+No we can ask the question what about React Server Component ❔  
+How does `Server-Side Rendering` work when we're using React Server Components ❔  
+💡 :
+
+- ⛔ First let's establish that `RSC` is not the same thing as `Server-Side Rendering`  
+  In fact they are compeletely different and separate thechnology .
+  ✅ The Goal of `RSC` is not to replace `SSR` but `to complement it` so to work together with it .
+
+- Combining `RSC` & `SSR` needs to be done by a Framework like Next.js .  
+  So when a Framework combines `RSC` & `SSR`, `SSR` works the exact same way that we saw eariler .  
+  as if we were using `Traditional React` without `RSC` AT ALL .
+  🔑 Means that both `Sevrer Components` & `Client Components` are `initially rendered on the Server`, When we're using `SSR` with `RSC`
+
+🔑 Why would Client Components also be rendered on the Server ❔ Isn't the Server only for Server Components ❔  
+💡 :  
+🧠 The `Server` part and the `Client` part `both executed on the Server`  
+That's no problem at all .  
+Because these are not neccessarily the `Web Server` and `Web Browser Client` in the Traditional sense .  
+⛔ `Server` and `Server-Side Rendering` and the `Server` in `React Server Component` are the exact same thing .  
+✅ They can be the same whing but they don't have to be .
+
+🔑 `React Server` & `React Client` are 2 different Environments .  
+They are `2 different parts of RSC Protocol` ( of these entire Architecture ) .  
+🔑 The `React Server` doesn't even need to be an `Actual Web Server` .  
+In a `RSC` Model a `Server` is `jsut a computer different from the Browser`, So a computer that the developer has access to and can run code on .  
+🔑 This means in theory `RSC` `don't requre a Running Web Server`  
+Instead `Server and Client Components` could be just rendered once at build time in a process  
+That we can 🔑 `Static Site Generation` .  
+The developeer can `even read files from their own file system during this process` because they are on `their own computer` or 🔑 `in other words on the React Server` ( In theory ) .  
+🔑 Usually `RSC` is indeed coupled with `SSR` ( So a Traditional Web Sevrer isn't required ) .  
+🔑 Similarly the `React Client` also doesn't need to be a `Traditional Web Browser`,  
+The `React Client` is simply the `part of the Protocol` that basically `consumes the rendered React app`, And in the case of `SSR` 🔑 `consuming` `means render the app not as DOM elements`  
+`But as HTML` .
+
+So `SSR` workds `just like before` `without Sevrer Component`,  
+`SSR` still take the `entire Component Tree`, `Render it as HTML` and then send it to the Browser .  
+🚩 The difference is that now both `Client Components` and `Server Components` are `rendered on the Web Server`  
+that Next.js Provides ( In the 2 different Environments on the `RSC` protocol `React Server` & `React Client` ) .
+🔑 Both of these Environments `React Server` & `React Client` run on the `Server` on the `intiial render` and therefore ⛔`the output is not DOM Nodes` ✅ But `HTML` which is then send to the Browser as always .
+
+🔑 So `SSR`, is still Render all the Componetns on the Server on the Initial Render .
+
+So Entire `Component Tree being rendered to HTML` and `shipped off the Browser`,  
+So `after the HMTL has been sent` the` React Bundle also needs to be send` as we saw before .  
+This wIll contian `React Library Itself` ➕ `Components Code` so that components `later can be rendered` or `Hydrated` on the Client .  
+In practice since the `Streaming` & `Code Spliting` involved these will be many different `chunks` ( Which will be requested by the Client as they become neccessary over time ) .
+
+Finally as we learned, `Rendering the Server Components` produces the `RSC Payload` which contains  
+Not only the `rendered Server Components` but also `Props` that have been passed from `Server Components to Client Components` ➕ for each `Client Component` the `URL` that corressponds to `one the Chunks` that we just talked about .  
+And that Entire `RSC Payload` also sent to the Client, So that React has access to the entire Component Tree including Server Components and not only HTML ( 🧠 in order to preserve state in the browser as the Server Compoennts gets Re-rendered ) .  
+`RSC Payload` is also necessary together with `React Bundlee` or `Chunks` to `Hydrate the HTML` .  
+Since only Client Components are Interactive only they become Hydrated , and from there on we have normal React App in our Browser .
+
+🔑🔑 So `SSR` in `only relevant for the Intial Render` and so after that `RSC` works jsut as we've learned before .  
+🔑 So after `Intial Render`, `React Server` is actually the same as the `Web Server` where Next.js is running .  
+And the `React Client` is the smae as the `User Browser` .  
+So then whenever a `Server Components get Re-rendered` `a new RSC Payload `is Generated and sent to the `Client` ( actual User Browser ), Readdy to be Merged into the already existing React Tree ( This way the 🔑`exisiting UI state` can always be `Preserved` )
+
+🔑🔑 Both `Client Components` and `Server Components` are `executed on the Server` on the `initial Server-Side Render` but from there on `as the app is Interactive in the Browser`  
+🔑`Server Components` `ony run on the Actual Web Server` and `Client Components` only run on the `actual Client (Actual Web Browser )` .
