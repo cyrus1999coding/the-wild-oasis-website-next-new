@@ -107,3 +107,76 @@ export default Logo;
   Need to specify the `height` & `width` ( At least it's not gonna be mandatory )
 
 - we can add couple more properties like the 🔑 `quality`
+
+Appraoch 3 ( `using responsive image `) :
+
+```tsx
+import Image from "next/image";
+import Link from "next/link";
+
+import bg from "@/public/bg.png";
+
+export default function Page() {
+  return (
+    <main className="mt-24">
+      <Image
+        src={bg}
+        className="object-cover object-top" 👈
+
+        fill
+        placeholder="blur"
+        quality={80}
+
+        alt="Mountains and forests with two cabins"
+      />
+
+      <div className="relative z-10 text-center">
+        <h1 className="text-8xl text-primary-50 mb-10 tracking-tight font-normal">
+          Welcome to paradise.
+        </h1>
+        <Link
+          href="/cabins"
+          className="bg-accent-500 px-8 py-6 text-primary-800 text-lg font-semibold hover:bg-accent-600 transition-all"
+        >
+          Explore luxury cabins
+        </Link>
+      </div>
+    </main>
+  );
+}
+```
+
+- `fill` : This will `fills up the entire element`  
+   🔑 Needs to have `parent element` with a `valid position` so in the `Parent element` with is ithe `Layout` we'll  
+   Add the `relative position` .
+
+  ```tsx
+  export default function RootLayout({
+    children,
+  }: {
+    children: React.ReactNode;
+  }) {
+    return (
+      <AppRouterCacheProvider>
+        <html lang="en">
+          <body
+            className={`${josefin.className} antialiased bg-primary-950 min-h-screen flex flex-col relative 👈`}
+          >
+            <Header />
+            <div className="flex-1 px-8 py-12 relative">
+              <main className="mx-auto max-w-7xl">{children}</main>
+            </div>
+          </body>
+        </html>
+      </AppRouterCacheProvider>
+    );
+  }
+  ```
+
+- also needs to specify `className="object-cover"`
+
+- 🚀 Automatically the image size is reduced even without `quality` property .
+
+- `placeholder="blur"` only works for `images that statically imported` .
+
+- again Next.js automataically configure the size ( `width` & `height` ) of the images based on the browser width & height, also make the size of the image more few .
