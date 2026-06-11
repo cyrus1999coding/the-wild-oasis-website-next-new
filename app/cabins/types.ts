@@ -52,3 +52,12 @@ export type User = {
   website: string;
   company: Company;
 };
+
+export interface Cabin {
+  id: number;
+  name: string;
+  maxCapacity: number;
+  regularPrice: number;
+  discount: number;
+  image: string;
+}

@@ -180,3 +180,60 @@ export default function Page() {
 - `placeholder="blur"` only works for `images that statically imported` .
 
 - again Next.js automataically configure the size ( `width` & `height` ) of the images based on the browser width & height, also make the size of the image more few .
+
+## Important Technique
+
+Achiving `Responsive Image` with the Technique .
+
+1. `Statically import` the image .
+
+2. giving it to `src` .  
+   • ✅🔑 This is already works `max-width = 100%`  
+   This is image in now Responsive without having us to do anything else .
+
+What if it's not possible to `Statically import the image` sometimes we got the `image URL` ❔ for example from a Database ❔  
+💡 :  
+• In that case we either have to `set the dimensions`  
+• Or we need to use the `fill` Prop that we've used earlier .
+
+```tsx
+<Image
+  // src={image2}
+
+  // Pretending that getting this image from a Database for example
+  // We want Fluid Responsive image .
+  fill
+  src="/about-2.jpg"
+  alt="Family that manages The Wild Oasis"
+/>
+```
+
+- 🔑 With `fill` Prop it will take the `Entire view port` and ne we need to apply that technique .  
+  Like we did earlier in the `Homepage` .
+
+• That `<Image>` Needs to be inside some container and we then basically specify the size of that container and make the `<Image>` `fit to that container` → `object-fit` .
+
+```tsx
+<div className="relative👈 col-span-2 aspect-square👈">
+  <Image
+    // src={image2}
+
+    // Pretending that getting this image from a Database for example
+    // We want Fluid Responsive image .
+    // ⛔ placeholder="blur"
+    // ⛔ quality={80}
+    fill 👈
+    className="object-cover"👈
+    src="/about-2.jpg"
+    alt="Family that manages The Wild Oasis"
+  />
+</div>
+```
+
+- Note that we also needs to give the container the `size` .
+
+- Since we have an image that we don't wanna give `any dimentions`
+  Instead we place those `dimensions` here on the `Paren Element` .
+
+- ⛔ Can't `placeholder="blur"` because this image is not `Statically imported` .
+- ⛔ Can't `quality={80}` because it hasn't imported before hand ( Not `Statically imported` ) .
