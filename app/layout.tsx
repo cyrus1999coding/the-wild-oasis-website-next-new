@@ -1,6 +1,7 @@
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import "./_styles/globals.css";
 import { Metadata } from "next";
+import type { ReactNode } from "react";
 
 import { Josefin_Sans } from "next/font/google";
 import Header from "@/app/_components/Header";
@@ -28,11 +29,18 @@ export const metadata: Metadata = {
     "Luxurios cabin hotel, located in the heart of the italian Dolomites, surronded by beatiful mountains and dark forests",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+type RootLayoutProps = {
+  children: ReactNode;
+};
+
+// or 
+// export default function RootLayout({
+//   children,
+// }: {
+//   children: React.ReactNode;
+// }) { ... }
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <AppRouterCacheProvider>
       <html lang="en">
@@ -40,7 +48,7 @@ export default function RootLayout({
           className={`${josefin.className} antialiased bg-primary-950 min-h-screen flex flex-col relative`}
         >
           <Header />
-          <div className="flex-1 px-8 py-12 ">
+          <div className="flex-1 px-8 py-12">
             <main className="mx-auto max-w-7xl">{children}</main>
           </div>
         </body>

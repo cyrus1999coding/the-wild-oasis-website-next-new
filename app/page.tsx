@@ -3,7 +3,9 @@ import Link from "next/link";
 
 import bg from "@/public/bg.png";
 
-export default function Page() {
+import type { JSX } from "react";
+
+export default function Page(): JSX.Element {
   return (
     <main className="mt-24">
       <Image

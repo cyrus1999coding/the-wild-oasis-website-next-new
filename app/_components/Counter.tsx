@@ -3,16 +3,17 @@
 import { useState } from "react";
 import Button from "@mui/material/Button";
 
-import { User } from "../_types/types";
+// import { User } from "@/types/index";
+import { User } from "@/types";
 
 // Option 1: Use a type alias
 // If the props are just an array of users:
 // type CounterProps = User[];
 
 // Option 2: Use an interface for component props (more common)
-interface CounterProps {
+type CounterProps = {
   users: User[];
-}
+};
 
 export default function Counter({ users }: CounterProps) {
   const [count, setCount] = useState(0);

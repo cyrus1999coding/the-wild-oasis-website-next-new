@@ -1,9 +1,10 @@
 import { UsersIcon } from "@heroicons/react/24/solid";
-import { Cabin } from "@/app/cabins/types";
+// import { Cabin } from "@/types/index"
+import { Cabin } from "@/types";
 
-interface CabinCardProps {
+type CabinCardProps = {
   cabin: Cabin;
-}
+};
 
 function CabinCard({ cabin }: CabinCardProps) {
   const { id, name, maxCapacity, regularPrice, discount, image } = cabin;

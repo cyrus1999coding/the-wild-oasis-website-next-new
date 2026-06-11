@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import CabinCard from "../_components/CabinCard";
-import { Cabin } from "./types";
+import { Cabin } from "@/types";
 
 export const metadata: Metadata = {
   title: "Cabins",
