@@ -1,19 +1,15 @@
 import { Metadata } from "next";
-import CabinCard from "../_components/CabinCard";
-import { Cabin } from "@/types";
-import { getCabins } from "../_lib/data-service";
+
+import CabinList from "@/app/_components/CabinList";
+import { Suspense } from "react";
+import CircularProgress from "@mui/material/CircularProgress";
+// import Spinner from "@/app/_components/Spinner";
 
 export const metadata: Metadata = {
   title: "Cabins",
 };
 
-// const cabins: Cabin[] = [];
-
-export default async function Page() {
-  console.log("Starting...");
-  const cabins: Cabin[] = await getCabins();
-  console.log(cabins);
-
+export default function Page() {
   return (
     <div>
       <h1 className="text-4xl mb-5 text-accent-400 font-medium">
@@ -27,13 +23,10 @@ export default async function Page() {
         hot tub under the stars.
       </p>
 
-      {cabins.length > 0 && (
-        <div className="grid sm:grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 xl:gap-14">
-          {cabins.map((cabin) => (
-            <CabinCard cabin={cabin} key={cabin.id} />
-          ))}
-        </div>
-      )}
+      {/* <Suspense fallback={<Spinner />}> */}
+      <Suspense fallback={<CircularProgress />}>
+        <CabinList />
+      </Suspense>
     </div>
   );
 }
