@@ -36,6 +36,13 @@ export async function getCabinPrice(id) {
 }
 
 export const getCabins = async function () {
+  // Simulate delay 👇
+  new Promise((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, 3000);
+  });
+
   const { data, error } = await supabase
     .from("cabins")
     .select("id, name, maxCapacity, regularPrice, discount, image")
