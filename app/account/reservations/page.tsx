@@ -1,8 +1,13 @@
 import ReservationCard from "@/app/_components/ReservationCard";
 import { Booking } from "@/types";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Reservations",
+};
 
 export default function Page() {
-  // change later   
+  // change later
   const bookings: Booking[] = []; // ✅ only here
 
   return (

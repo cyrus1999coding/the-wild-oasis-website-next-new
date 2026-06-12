@@ -33,7 +33,7 @@ type RootLayoutProps = {
   children: ReactNode;
 };
 
-// or 
+// or
 // export default function RootLayout({
 //   children,
 // }: {
@@ -48,8 +48,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
           className={`${josefin.className} antialiased bg-primary-950 min-h-screen flex flex-col relative`}
         >
           <Header />
-          <div className="flex-1 px-8 py-12">
-            <main className="mx-auto max-w-7xl">{children}</main>
+          {/* 🔑 grid itself make it to take all the veridtical itself */}
+          <div className="flex-1 grid px-8 py-12 ">
+            <main className="mx-auto max-w-7xl w-full">{children}</main>
           </div>
         </body>
       </html>

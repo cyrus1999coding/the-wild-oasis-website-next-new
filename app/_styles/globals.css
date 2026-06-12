@@ -96,6 +96,9 @@
   }
 }
 
+body {
+  color: white;
+}
 /* body {
   background: var(--background);
   color: var(--foreground);
