@@ -3,6 +3,7 @@ export type Cabin = {
   name: string;
   maxCapacity: number;
   regularPrice: number;
+  // discount: number | null;
   discount: number;
   image: string;
 };

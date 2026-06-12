@@ -1,14 +1,19 @@
 import { Metadata } from "next";
 import CabinCard from "../_components/CabinCard";
 import { Cabin } from "@/types";
+import { getCabins } from "../_lib/data-service";
 
 export const metadata: Metadata = {
   title: "Cabins",
 };
 
-const cabins: Cabin[] = [];
+// const cabins: Cabin[] = [];
 
-export default function Page() {
+export default async function Page() {
+  console.log("Starting...");
+  const cabins: Cabin[] = await getCabins();
+  console.log(cabins);
+
   return (
     <div>
       <h1 className="text-4xl mb-5 text-accent-400 font-medium">
