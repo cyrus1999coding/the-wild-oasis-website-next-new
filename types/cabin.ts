@@ -6,4 +6,5 @@ export type Cabin = {
   // discount: number | null;
   discount: number;
   image: string;
+  description?: string;
 };
