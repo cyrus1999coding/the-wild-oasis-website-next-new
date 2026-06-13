@@ -10,7 +10,7 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen flex  justify-center  dark:bg-gray-900 px-4">
+    <div className="min-h-screen flex justify-center dark:bg-gray-900 px-4">
       <div className="max-w-md w-full text-center">
         <h2 className="text-3xl font-bold text-red-600 mb-4">
           Something went wrong!
@@ -29,7 +29,6 @@ export default function Error({
           color="warning"
           size="large"
           onClick={reset}
-          className="px-8 py-3"
         >
           Try again
         </Button>
