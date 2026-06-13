@@ -1,6 +1,6 @@
 import { EyeSlashIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+// import { notFound } from "next/navigation";
 
 import { getCabin } from "@/app/_lib/data-service";
 import type { Cabin } from "@/types";
@@ -45,9 +45,10 @@ export default async function Page({ params }: PageProps) {
   const cabin: Cabin = await getCabin(Number(cabinId));
 
   // ✅ This will trigger Next.js 404 page automatically
-  if (!cabin) {
-    notFound();
-  }
+  // (Myself) → ⛔ It will creashed the Global error.tsx
+  // if (!cabin) {
+  //   notFound();
+  // }
 
   const { name, maxCapacity, image, description } = cabin;
 
