@@ -1,36 +1,55 @@
 import { EyeSlashIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
-import type { Cabin } from "@/types";
-import { getCabin } from "@/app/_lib/data-service";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+
+import { getCabin } from "@/app/_lib/data-service";
+import type { Cabin } from "@/types";
 
 type PageProps = {
-  params: Promise<{
-    cabinId: string;
-  }>;
+  params: Promise<{ cabinId: string }>;
 };
 
-// PLACEHOLDER DATA
-// const cabin: Cabin = {
-//   id: 89,
-//   name: "001",
-//   maxCapacity: 2,
-//   regularPrice: 250,
-//   discount: 0,
-//   description:
-//     "Discover the ultimate luxury getaway for couples in the cozy wooden cabin 001. Nestled in a picturesque forest, this stunning cabin offers a secluded and intimate retreat. Inside, enjoy modern high-quality wood interiors, a comfortable seating area, a fireplace and a fully-equipped kitchen. The plush king-size bed, dressed in fine linens guarantees a peaceful nights sleep. Relax in the spa-like shower and unwind on the private deck with hot tub.",
-//   image:
-//     "https://dclaevazetcjjkrzczpc.supabase.co/storage/v1/object/public/cabin-images/cabin-001.jpg",
-// };
+// So MetadataProps in the Next.js +15 must be promise too
+// Grok : They made params a Promise so they can do better Streaming and Parallel Data Fetching.
+// It's a bit annoying at first, but it's the new standard.
+// ⛔(Myself) Next.js has still problem with flushing title when changing the URL
+type MetadataProps = {
+  params: Promise<{ cabinId: string }>; // ← Add Promise
+};
+
+export async function generateMetadata({ params }: MetadataProps) {
+  const { cabinId } = await params; // ← Must await
+  const cabinIdNum = Number(cabinId);
+
+  console.log("Raw cabinId:", cabinId);
+  console.log("Number:", cabinIdNum);
+
+  if (!cabinId || isNaN(cabinIdNum)) {
+    return { title: "Invalid Cabin ID" };
+  }
+
+  const cabin: Cabin = await getCabin(cabinIdNum);
+
+  if (!cabin) {
+    return { title: `Cabin ${cabinIdNum} Not Found` };
+  }
+
+  return {
+    title: `Cabin ${cabin.name}`,
+    description: cabin.description?.slice(0, 160),
+  };
+}
 
 export default async function Page({ params }: PageProps) {
   const { cabinId } = await params;
-  const cabin: Cabin = await getCabin(cabinId);
-  // const cabin = await getCabin(paramsData.cabinId);
+  const cabin: Cabin = await getCabin(Number(cabinId));
+
+  // ✅ This will trigger Next.js 404 page automatically
+  if (!cabin) {
+    notFound();
+  }
 
   const { name, maxCapacity, image, description } = cabin;
-
-  console.log(cabinId);
-  //  Server  78
 
   return (
     <div className="max-w-6xl mx-auto mt-8">
