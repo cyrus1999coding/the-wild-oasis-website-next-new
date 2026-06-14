@@ -1,9 +1,13 @@
 import type { Cabin } from "@/types";
 
+// import { unstable_noStore as noStore } from "next/cache";
+
 import CabinCard from "@/app/_components/CabinCard";
 import { getCabins } from "../_lib/data-service";
 
 async function CabinList() {
+  // noStore();
+
   const cabins: Cabin[] = await getCabins();
 
   if (!cabins.length) return null;

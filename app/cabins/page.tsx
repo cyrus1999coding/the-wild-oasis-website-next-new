@@ -5,6 +5,13 @@ import { Suspense } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 // import Spinner from "@/app/_components/Spinner";
 
+// For forcing the Route (page) Dynamic 👇
+// export const revalidate = 0;
+
+// For Making the Route (page) ISR 👇
+// export const revalidate = 15;
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Cabins",
 };
