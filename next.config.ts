@@ -7,11 +7,12 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "djhffxwuqmljzoptwygw.supabase.co",
-        port: "", 
+        port: "",
         pathname: "/storage/v1/object/public/cabin-images/**",
       },
     ],
   },
+  // output: "export",
 };
 
 export default nextConfig;
