@@ -2,7 +2,7 @@ import { EyeSlashIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
 // import { notFound } from "next/navigation";
 
-import { getCabin } from "@/app/_lib/data-service";
+import { getCabin, getCabins } from "@/app/_lib/data-service";
 import type { Cabin } from "@/types";
 
 type PageProps = {
@@ -40,9 +40,19 @@ export async function generateMetadata({ params }: MetadataProps) {
   };
 }
 
+export async function generateStaticParams() {
+  const cabins = await getCabins();
+
+  // we need to return aan object with the cabin.id Property
+  return cabins.map((cabin) => ({
+    cabinId: cabin.id.toString(),
+  }));
+}
+
 export default async function Page({ params }: PageProps) {
   const { cabinId } = await params;
-  const cabin: Cabin = await getCabin(Number(cabinId));
+
+  const cabin = await getCabin(Number(cabinId));
 
   // ✅ This will trigger Next.js 404 page automatically
   // (Myself) → ⛔ It will creashed the Global error.tsx
@@ -51,7 +61,6 @@ export default async function Page({ params }: PageProps) {
   // }
 
   const { name, maxCapacity, image, description } = cabin;
-
   return (
     <div className="max-w-6xl mx-auto mt-8">
       <div className="grid grid-cols-[3fr_4fr] gap-20 border border-primary-800 py-3 px-10 mb-24">
