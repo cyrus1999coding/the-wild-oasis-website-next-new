@@ -551,12 +551,20 @@ export default async function Page({
   🧠🔑 Remember how we saied that whenever there is a `navigation` a `Server Component` gets Re-render ( which is the situation we have right here with the `FIlter` which cause `navigation` ) .  
   And Re-rendering this `Page` ( `Server Component` ) will then ofcourse  
   Re-render the `<CabiinList>` ↓
+
   ```tsx
   <Suspense key={filter} fallback={<CircularProgress />}>
     <CabinList filter={filter} />
   </Suspense>
   ```
+
   Because that is a `Child Component`, Ans so just like in `Client-Side React`  
   🔑 In `Server Side React` also the `entire Child Component Tree` will `Re-render` .  
   And so this → `<CabinList filter={filter} /> `
   Will `Re-fetch` because it's running again the Data because the `whole Component will run again`, and this is why we see that `loading Spinner` .
+
+- 🔑 The reason that `suspense` fallback is not shown its because  
+  All `page navigation` are `Automatically wrapped in Transitions` in Next.js and so  
+  in that case `Suspense will not re-render the fallback` ( read more in docs )  
+  And the way we fix that is to pass a Unique key .  
+  
