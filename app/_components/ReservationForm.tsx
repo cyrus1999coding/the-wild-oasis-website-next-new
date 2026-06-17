@@ -1,10 +1,15 @@
+"use client";
+
 import type { Cabin } from "@/types";
+import { useReservation } from "./ReservationContext";
 
 type ReservationFormProps = {
   cabin: Cabin;
 };
 
 function ReservationForm({ cabin }: ReservationFormProps) {
+  const { range } = useReservation();
+
   // CHANGE
   // const maxCapacity = 23;
   const { maxCapacity } = cabin;
@@ -24,6 +29,18 @@ function ReservationForm({ cabin }: ReservationFormProps) {
           />
           <p>{user.name}</p>
         </div> */}
+      </div>
+
+      {/* Temporarily display range */}
+      <div className="text-primary-300 text-sm">
+        {range?.from ? (
+          <>
+            <p>From: {range.from.toDateString()}</p>
+            <p>To: {range?.to ? range.to.toDateString() : "Not selected"}</p>
+          </>
+        ) : (
+          <p>Start by selecting dates</p>
+        )}
       </div>
 
       <form className="bg-primary-900 py-10 px-16 text-lg flex gap-5 flex-col">

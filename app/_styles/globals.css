@@ -1,16 +1,9 @@
 @import "tailwindcss";
 
-/* :root {
-  --background: #ffffff;
-  --foreground: #171717;
-} */
-
+/* ---------------------------
+   THEME VARIABLES
+---------------------------- */
 @theme {
-  /* --color-primary-200: #bfdbfe;
-  --color-primary-900: #1e3a8a;
-
-  --color-accent-500: #f97316;
-  --color-accent-600: #ea580c; */
   /* primary */
   --color-primary-50: #e1e8ef;
   --color-primary-100: #d4dee7;
@@ -38,21 +31,22 @@
   --color-accent-950: #382814;
 }
 
-/* @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+/* ---------------------------
+   BASE STYLES
+---------------------------- */
+@layer base {
+  body {
+    @apply bg-primary-900 text-white;
+  }
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-} */
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  p {
+    @apply text-white;
   }
 }
 
+/* ---------------------------
+   SPINNERS
+---------------------------- */
 @layer components {
   .spinner {
     margin: 3.2rem auto 1.6rem;
@@ -65,7 +59,6 @@
   }
 
   .spinner-mini {
-    margin: 0;
     width: 20px;
     aspect-ratio: 1;
     border-radius: 9999px;
@@ -81,26 +74,52 @@
   }
 }
 
-/* React Day Picker */
-
+/* ---------------------------
+   REACT DAY PICKER FIX (IMPORTANT)
+---------------------------- */
 .rdp {
-  --rdp-cell-size: 32px;
+  --rdp-cell-size: 40px;
   --rdp-accent-color: var(--color-accent-500);
-  --rdp-background-color: var(--color-accent-600);
+  --rdp-background-color: transparent;
+
   margin: 0;
 }
 
-@layer base {
-  p {
-    @apply text-white;
-  }
+/* selected day (IMPORTANT FIX) */
+.rdp button[aria-selected="true"] {
+  background-color: var(--color-accent-600) !important;
+  color: white !important;
+  border-radius: 10px !important;
 }
 
-body {
-  color: white;
+/* range middle */
+.rdp-day_range_middle {
+  background-color: var(--color-accent-100) !important;
+  color: var(--color-primary-900) !important;
 }
-/* body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-} */
+
+/* range start/end */
+.rdp-day_range_start,
+.rdp-day_range_end {
+  background-color: var(--color-accent-700) !important;
+  color: white !important;
+  border-radius: 10px !important;
+}
+
+/* hover effect */
+.rdp-day:hover {
+  background-color: var(--color-accent-50);
+  border-radius: 10px;
+}
+
+/* smooth transitions */
+.rdp-day {
+  transition: all 0.15s ease;
+}
+
+/* remove focus white flash */
+.rdp button:focus,
+.rdp button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}

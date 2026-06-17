@@ -4,6 +4,7 @@ import CabinList from "@/app/_components/CabinList";
 import { Suspense } from "react";
 import CircularProgress from "@mui/material/CircularProgress";
 import Filter from "@/app/_components/Filter";
+import ReservationReminder from "../_components/ReservationReminder";
 // import Spinner from "@/app/_components/Spinner";
 
 // For forcing the Route (page) Dynamic 👇
@@ -74,6 +75,7 @@ export default async function Page({
       {/* 👇 Can visiually see the spinnner agian ( wheneer the component inside is suspending ) */}
       <Suspense key={filter} fallback={<CircularProgress />}>
         <CabinList filter={filter} />
+        <ReservationReminder />
       </Suspense>
     </div>
   );
