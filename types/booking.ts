@@ -12,3 +12,7 @@ export type Booking = {
   created_at: string;
   cabins: Cabin;
 };
+
+export type BookingDate = Date;
+
+export type BookingDates = BookingDate[];

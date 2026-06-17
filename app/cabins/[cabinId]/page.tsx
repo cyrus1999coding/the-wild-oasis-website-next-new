@@ -1,12 +1,25 @@
-import { EyeSlashIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
-import Image from "next/image";
+// import { EyeSlashIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
+// import Image from "next/image";
 // import { notFound } from "next/navigation";
 
-import { getCabin, getCabins } from "@/app/_lib/data-service";
-import type { Cabin } from "@/types";
-import TextExpander from "@/app/_components/TextExpander";
-import DateSelector from "@/app/_components/DateSelector";
-import ReservationForm from "@/app/_components/ReservationForm";
+import {
+  // getBookedDatesByCabinId,
+  getCabin,
+  getCabins,
+  // getSettings,
+} from "@/app/_lib/data-service";
+import type {
+  // BookingDates,
+  Cabin as CabinType,
+} from "@/types";
+// import TextExpander from "@/app/_components/TextExpander";
+// import DateSelector from "@/app/_components/DateSelector";
+// import ReservationForm from "@/app/_components/ReservationForm";
+// import { Settings } from "@/types/settings";
+import Reservations from "@/app/_components/Reservation";
+import { Suspense } from "react";
+import { CircularProgress } from "@mui/material";
+import Cabin from "@/app/_components/Cabin";
 
 type PageProps = {
   params: Promise<{ cabinId: string }>;
@@ -31,7 +44,7 @@ export async function generateMetadata({ params }: MetadataProps) {
     return { title: "Invalid Cabin ID" };
   }
 
-  const cabin: Cabin = await getCabin(cabinIdNum);
+  const cabin: CabinType = await getCabin(cabinIdNum);
 
   if (!cabin) {
     return { title: `Cabin ${cabinIdNum} Not Found` };
@@ -55,7 +68,17 @@ export async function generateStaticParams() {
 export default async function Page({ params }: PageProps) {
   const { cabinId } = await params;
 
-  const cabin = await getCabin(Number(cabinId));
+  const cabin: CabinType = await getCabin(Number(cabinId));
+  // const settings: Settings = await getSettings();
+  // const bookedDates: BookingDates = await getBookedDatesByCabinId(
+  //   Number(cabinId),
+  // );
+
+  // const [cabin, settings, bookedDates] = await Promise.all([
+  //   getCabin(Number(cabinId)),
+  //   getSettings(),
+  //   getBookedDatesByCabinId(Number(cabinId)),
+  // ]);
 
   // ✅ This will trigger Next.js 404 page automatically
   // (Myself) → ⛔ It will creashed the Global error.tsx
@@ -63,10 +86,12 @@ export default async function Page({ params }: PageProps) {
   //   notFound();
   // }
 
-  const { name, maxCapacity, image, description } = cabin;
+  // const { name, maxCapacity, image, description } = cabin;
   return (
     <div className="max-w-6xl mx-auto mt-8">
-      <div className="grid grid-cols-[3fr_4fr] gap-20 border border-primary-800 py-3 px-10 mb-24">
+      <Cabin cabin={cabin} />
+      {/* 👇 Extracting it inside its own Component → Cabin */}
+      {/* <div className="grid grid-cols-[3fr_4fr] gap-20 border border-primary-800 py-3 px-10 mb-24">
         <div className="relative scale-[1.15] -translate-x-3">
           <Image
             fill
@@ -108,17 +133,16 @@ export default async function Page({ params }: PageProps) {
             </li>
           </ul>
         </div>
-      </div>
+      </div> */}
 
       <div>
-        <h2 className="text-5xl font-semibold text-center">
-          Reserve {name} today. Pay on arrival.
+        <h2 className="text-5xl font-semibold text-center mb-10 text-accent-400">
+          Reserve {cabin.name} today. Pay on arrival.
         </h2>
 
-        <div>
-          <DateSelector />
-          <ReservationForm />
-        </div>
+        <Suspense fallback={<CircularProgress />}>
+          <Reservations cabin={cabin} />
+        </Suspense>
       </div>
     </div>
   );

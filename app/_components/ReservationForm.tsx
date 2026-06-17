@@ -1,6 +1,13 @@
-function ReservationForm() {
+import type { Cabin } from "@/types";
+
+type ReservationFormProps = {
+  cabin: Cabin;
+};
+
+function ReservationForm({ cabin }: ReservationFormProps) {
   // CHANGE
-  const maxCapacity = 23;
+  // const maxCapacity = 23;
+  const { maxCapacity } = cabin;
 
   return (
     <div className="scale-[1.01]">
@@ -31,6 +38,7 @@ function ReservationForm() {
             <option value="" key="">
               Select number of guests...
             </option>
+            {/* 🔑🔑 👇 The values read forom the true cabin capacity*/}
             {Array.from({ length: maxCapacity }, (_, i) => i + 1).map((x) => (
               <option value={x} key={x}>
                 {x} {x === 1 ? "guest" : "guests"}

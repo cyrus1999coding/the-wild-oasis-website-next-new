@@ -103,6 +103,7 @@ export async function getBookings(guestId) {
   return data;
 }
 
+// 👇 get all the dates that have already been booked
 export async function getBookedDatesByCabinId(cabinId) {
   let today = new Date();
   today.setUTCHours(0, 0, 0, 0);
@@ -133,6 +134,7 @@ export async function getBookedDatesByCabinId(cabinId) {
   return bookedDates;
 }
 
+// 👇
 export async function getSettings() {
   const { data, error } = await supabase.from("settings").select("*").single();
 
