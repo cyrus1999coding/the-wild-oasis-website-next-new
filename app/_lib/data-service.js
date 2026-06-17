@@ -158,9 +158,33 @@ export async function getSettings() {
 // }
 
 // ✅ New with chatgpt ( new version needs api key so i wont use it for now ) need to fix later
+// export async function getCountries() {
+//   const res = await fetch(
+//     "https://api.restcountries.com/countries/v5?limit=1",
+//     {
+//       headers: {
+//         Authorization: `Bearer ${process.env.RAPID_API_TOKEN}`,
+//       },
+//     },
+//   );
+
+//   const data = await res.json();
+
+//   if (!Array.isArray(data)) {
+//     console.error("API error response:", data);
+//     return [];
+//   }
+
+//   console.log(data);
+
+//   return data.map((country) => ({
+//     name: country.names?.common ?? "",
+//     flag: country.flag?.url_png ?? "",
+//   }));
+// }
 export async function getCountries() {
-  const res = await fetch(
-    "https://api.restcountries.com/countries/v5?limit=1",
+  const response = await fetch(
+    "https://api.restcountries.com/countries/v5?response_fields=names.common,codes.alpha_2,flag.emoji&pretty=1",
     {
       headers: {
         Authorization: `Bearer ${process.env.RAPID_API_TOKEN}`,
@@ -168,18 +192,19 @@ export async function getCountries() {
     },
   );
 
-  const data = await res.json();
-
-  if (!Array.isArray(data)) {
-    console.error("API error response:", data);
+  if (!response.ok) {
+    console.error("API failed:", response.status);
     return [];
   }
 
-  console.log(data);
+  const json = await response.json();
 
-  return data.map((country) => ({
+  // ✅ THIS is the correct array
+  const list = json?.data?.objects ?? [];
+
+  return list.map((country) => ({
     name: country.names?.common ?? "",
-    flag: country.flag?.url_png ?? "",
+    flag: country.flag?.emoji ?? "",
   }));
 }
 

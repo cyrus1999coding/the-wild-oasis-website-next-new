@@ -1,5 +1,4 @@
 import { getCountries } from "@/app/_lib/data-service";
-
 import type { Country } from "@/types";
 
 type SelectCountryProps = {
@@ -17,20 +16,25 @@ async function SelectCountry({
 }: SelectCountryProps) {
   const countries: Country[] = await getCountries();
 
-  const flag =
-    countries.find((country) => country.name === defaultCountry)?.flag ?? "";
+  const selectedCountry = countries.find(
+    (country) => country.name === defaultCountry,
+  );
+
+  const defaultValue = selectedCountry
+    ? `${selectedCountry.name}|${selectedCountry.flag}`
+    : "";
 
   return (
     <select
       name={name}
       id={id}
-      defaultValue={`${defaultCountry}%${flag}`}
+      defaultValue={defaultValue}
       className={className}
     >
       <option value="">Select country...</option>
 
       {countries.map((c) => (
-        <option key={c.name} value={`${c.name}%${c.flag}`}>
+        <option key={c.name} value={`${c.name}|${c.flag}`}>
           {c.name}
         </option>
       ))}
