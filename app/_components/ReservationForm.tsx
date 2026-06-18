@@ -1,13 +1,16 @@
 "use client";
 
 import type { Cabin } from "@/types";
+import type { User } from "next-auth";
 import { useReservation } from "./ReservationContext";
+import { Avatar } from "@mui/material";
 
 type ReservationFormProps = {
   cabin: Cabin;
+  user: User;
 };
 
-function ReservationForm({ cabin }: ReservationFormProps) {
+function ReservationForm({ cabin, user }: ReservationFormProps) {
   const { range } = useReservation();
 
   // CHANGE
@@ -19,16 +22,26 @@ function ReservationForm({ cabin }: ReservationFormProps) {
       <div className="bg-primary-800 text-primary-300 px-16 py-2 flex justify-between items-center">
         <p>Logged in as</p>
 
-        {/* <div className='flex gap-4 items-center'>
-          <img
+        <div className="flex gap-4 items-center">
+          {/* <img
             // Important to display google profile images
             referrerPolicy='no-referrer'
             className='h-8 rounded-full'
             src={user.image}
             alt={user.name}
+          /> */}
+          <Avatar
+            src={user.image ?? ""}
+            alt={user.name ?? "User"}
+            slotProps={{
+              img: {
+                // 👇 Some situation need to correctly disply the images comming from google
+                referrerPolicy: "no-referrer",
+              },
+            }}
           />
           <p>{user.name}</p>
-        </div> */}
+        </div>
       </div>
 
       {/* Temporarily display range */}
