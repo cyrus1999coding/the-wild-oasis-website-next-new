@@ -1,27 +1,34 @@
 import { signInAction } from "../_lib/actions";
 
-import Button from "@mui/material/Button";
+import GptSignInButtonUI from "@/app/_components/GptSignInButtonUI";
 
 function SignInButton() {
   return (
     <form action={signInAction}>
-      <Button
-        type="submit"
-        variant="outlined"
-        startIcon={
-          <img
-            src="https://authjs.dev/img/providers/google.svg"
-            alt="Google logo"
-            width={24}
-            height={24}
-          />
-        }
-      >
-        Continue with Google
-      </Button>
+      <GptSignInButtonUI />
     </form>
   );
 }
+// function SignInButton() {
+//   return (
+//     <form action={signInAction}>
+//       <Button
+//         type="submit"
+//         variant="outlined"
+//         startIcon={
+//           <img
+//             src="https://authjs.dev/img/providers/google.svg"
+//             alt="Google logo"
+//             width={24}
+//             height={24}
+//           />
+//         }
+//       >
+//         Continue with Google
+//       </Button>
+//     </form>
+//   );
+// }
 
 // function SignInButton() {
 //   return (
