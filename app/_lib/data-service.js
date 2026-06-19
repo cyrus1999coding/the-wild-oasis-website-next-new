@@ -66,6 +66,9 @@ export async function getGuest(email) {
     .eq("email", email)
     .single();
 
+  console.log("data:", data);
+  console.log("error:", error);
+
   // No error here! We handle the possibility of no guest in the sign in callback
   return data;
 }
