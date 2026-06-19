@@ -18,7 +18,7 @@ const authConfig: NextAuthConfig = {
 
       // const isLoggedIn = !!auth?.user;
       const isLoggedIn = !!auth;
-      
+
       const isOnDashboard = request.nextUrl.pathname.startsWith("/dashboard");
 
       if (isOnDashboard) {
@@ -28,9 +28,14 @@ const authConfig: NextAuthConfig = {
       return isLoggedIn;
     },
   },
+  pages: {
+    signIn: "/login",
+  },
 };
 
 export const {
   auth,
+  signIn,
+  signOut,
   handlers: { GET, POST },
 } = NextAuth(authConfig);
