@@ -1,37 +1,34 @@
-import NextAuth from "next-auth";
+import NextAuth, { type NextAuthConfig } from "next-auth";
 import Google from "next-auth/providers/google";
 
-const authConfig = {
-  secret: process.env.AUTH_SECRET, // 🔑V5 need this
+const authConfig: NextAuthConfig = {
+  secret: process.env.AUTH_SECRET, // 🔑 required in v5
+
   providers: [
     Google({
-      clientId: process.env.AUTH_GOOGLE_ID,
-      clientSecret: process.env.AUTH_GOOGLE_SECRET,
+      clientId: process.env.AUTH_GOOGLE_ID!,
+      clientSecret: process.env.AUTH_GOOGLE_SECRET!,
     }),
   ],
+
+  callbacks: {
+    authorized({ auth, request }) {
+      // auth: Session | null
+      // request: NextRequest
+
+      // const isLoggedIn = !!auth?.user;
+      const isLoggedIn = !!auth;
+      
+      const isOnDashboard = request.nextUrl.pathname.startsWith("/dashboard");
+
+      if (isOnDashboard) {
+        return isLoggedIn; // allow or deny
+      }
+
+      return isLoggedIn;
+    },
+  },
 };
-
-//  If we want to use our Credentials ( we would then have to load some Database 😄pretty confusing )
-// import NextAuth from "next-auth"
-// import Credentials from "next-auth/providers/credentials"
-
-// export const { signIn, signOut, auth } = NextAuth({
-//   providers: [
-//     Credentials({
-//       credentials: {
-//         username: { label: "Username" },
-//         password: { label: "Password", type: "password" },
-//       },
-//       async authorize({ request }) {
-//         const response = await fetch(request)
-//         if (!response.ok) return null
-//         return (await response.json()) ?? null
-//       },
-//     }),
-//   ],
-// })
-
-//
 
 export const {
   auth,
