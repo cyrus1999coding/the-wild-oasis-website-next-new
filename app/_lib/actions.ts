@@ -1,6 +1,81 @@
 "use server";
 
-import { signIn, signOut } from "./auth";
+import { auth, signIn, signOut } from "./auth";
+import { supabase } from "./supabase";
+
+// type formDataProps = {
+//   fullName: string;
+//   email: string;
+//   nationalId: string;
+//   nationality: string;
+// };
+
+// ❌ Wrong type
+// export async function updateGuest({ formData : formDataProps }) {}
+
+// ✅
+export async function updateGuest(formData: FormData) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error("You must be logged in");
+  }
+
+  const nationalIdValue = formData.get("nationalId");
+  const nationalityValue = formData.get("nationality");
+
+  if (typeof nationalIdValue !== "string") {
+    throw new Error("Invalid national ID");
+  }
+
+  const nationalIdRegex = /^[a-zA-Z0-9]{6,12}$/;
+
+  if (!nationalIdRegex.test(nationalIdValue)) {
+    throw new Error("National ID must be 6-12 alphanumeric characters");
+  }
+
+  if (typeof nationalityValue !== "string") {
+    throw new Error("Invalid nationality");
+  }
+
+  const [nationality, countryFlag] = nationalityValue.split("|");
+
+  if (!nationality || !countryFlag) {
+    throw new Error("Invalid nationality format");
+  }
+
+  // const updateData = {
+  //   nationality,
+  //   countryFlag,
+  //   nationalIdValue,
+  // };
+  // 🛠 Bug fixed
+  const updateData = {
+    nationality,
+    countryFlag,
+    nationalId: nationalIdValue,
+  };
+
+  // console.log(updateData);
+
+  const { data, error } = await supabase
+    .from("guests")
+    .update(updateData)
+    .eq("id", session.user.guestId);
+  // .select();
+  // .single();
+  // We don't even need to return that ( .single(),.select()) ↑
+
+  if (error) {
+    // 💀 Don't log anything in the console might be dangerous ↓
+    // console.error(error);
+
+    throw new Error("Guest could not be updated");
+  }
+
+  // Example: you likely want something like this
+  // await updateGuestInDB(session.user.email, updateData);
+}
 
 export async function signInAction() {
   await signIn("google", { redirectTo: "/account" });

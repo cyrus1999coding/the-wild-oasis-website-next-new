@@ -1,27 +1,37 @@
 "use client";
 
+import type { Guest } from "@/types";
 // import SelectCountry from "@/app/_components/SelectCountry";
 import { useState } from "react";
 
 import { ReactNode } from "react";
+import { updateGuest } from "../_lib/actions";
 
 type UpdateProfileFormProps = {
   children: ReactNode;
+  guest: Guest;
 };
 
-function UpdateProfileForm({ children }: UpdateProfileFormProps) {
+function UpdateProfileForm({ children, guest }: UpdateProfileFormProps) {
   const [count, setCount] = useState();
 
+  const { fullName, email, nationality, nationalId, countryFlag } = guest;
+
   // CHANGE ( Later we fix this ↓ )
-  const countryFlag = "pt.jpg";
-  const nationality = "portugal";
+  // const countryFlag = "pt.jpg";
+  // const nationality = "portugal";
 
   return (
-    <form className="bg-primary-900 py-8 px-12 text-lg flex gap-6 flex-col">
+    <form
+      action={updateGuest}
+      className="bg-primary-900 py-8 px-12 text-lg flex gap-6 flex-col"
+    >
       <div className="space-y-2">
         <label>Full name</label>
         <input
           disabled
+          defaultValue={fullName}
+          name="fullName"
           className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm disabled:cursor-not-allowed disabled:bg-gray-600 disabled:text-gray-400"
         />
       </div>
@@ -29,6 +39,8 @@ function UpdateProfileForm({ children }: UpdateProfileFormProps) {
       <div className="space-y-2">
         <label>Email address</label>
         <input
+          defaultValue={email}
+          name="email"
           disabled
           className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm disabled:cursor-not-allowed disabled:bg-gray-600 disabled:text-gray-400"
         />
@@ -37,12 +49,18 @@ function UpdateProfileForm({ children }: UpdateProfileFormProps) {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <label htmlFor="nationality">Where are you from?</label>
+
           <img
             src={countryFlag}
-            alt="Country flag"
+            alt={`${nationality} flag`}
             className="h-5 rounded-sm"
           />
         </div>
+
+        {/* <div className="flex items-center gap-2">
+          <label htmlFor="nationality">Where are you from?</label>
+          <span className="text-2xl">{countryFlag}</span>
+        </div> */}
 
         {/* Needs to be passed as Prop to work  */}
         {/* <SelectCountry
@@ -55,9 +73,10 @@ function UpdateProfileForm({ children }: UpdateProfileFormProps) {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="nationalID">National ID number</label>
+        <label htmlFor="nationalId">National ID number</label>
         <input
-          name="nationalID"
+          defaultValue={nationalId}
+          name="nationalId"
           className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm"
         />
       </div>

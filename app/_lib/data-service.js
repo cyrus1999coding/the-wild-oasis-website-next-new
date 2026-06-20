@@ -187,6 +187,33 @@ export async function getSettings() {
 //     flag: country.flag?.url_png ?? "",
 //   }));
 // }
+// export async function getCountries() {
+//   const response = await fetch(
+//     "https://api.restcountries.com/countries/v5?response_fields=names.common,codes.alpha_2,flag.emoji&pretty=1",
+//     {
+//       headers: {
+//         Authorization: `Bearer ${process.env.RAPID_API_TOKEN}`,
+//       },
+//     },
+//   );
+
+//   if (!response.ok) {
+//     console.error("API failed:", response.status);
+//     return [];
+//   }
+
+//   const json = await response.json();
+
+//   // ✅ THIS is the correct array
+//   const list = json?.data?.objects ?? [];
+
+//   return list.map((country) => ({
+//     name: country.names?.common ?? "",
+//     flag: country.flag?.emoji ?? "",
+//   }));
+// }
+
+// Mybe work ↓ maybe not for storing the images of flag inside the database i go with the simpler GPT approach ( ✅🥂 I tried that it works )
 export async function getCountries() {
   const response = await fetch(
     "https://api.restcountries.com/countries/v5?response_fields=names.common,codes.alpha_2,flag.emoji&pretty=1",
@@ -204,12 +231,11 @@ export async function getCountries() {
 
   const json = await response.json();
 
-  // ✅ THIS is the correct array
   const list = json?.data?.objects ?? [];
 
   return list.map((country) => ({
     name: country.names?.common ?? "",
-    flag: country.flag?.emoji ?? "",
+    flag: `https://flagcdn.com/${country.codes?.alpha_2?.toLowerCase()}.svg`,
   }));
 }
 
@@ -271,6 +297,7 @@ export async function createBooking(newBooking) {
   return data;
 }
 
+//  We just needs the code inside these functions ↓
 /////////////
 // UPDATE
 
