@@ -32,6 +32,7 @@ export default async function Page() {
 
       <UpdateProfileForm guest={guest}>
         <SelectCountry
+          key={guest?.nationality}
           name="nationality"
           id="nationality"
           className="px-5 py-3 bg-primary-200 text-primary-800 w-full shadow-sm rounded-sm"

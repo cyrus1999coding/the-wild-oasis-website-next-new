@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { auth, signIn, signOut } from "./auth";
 import { supabase } from "./supabase";
 
@@ -75,6 +76,9 @@ export async function updateGuest(formData: FormData) {
 
   // Example: you likely want something like this
   // await updateGuestInDB(session.user.email, updateData);
+
+  revalidatePath("/account")
+  // revalidatePath("/account/profile")
 }
 
 export async function signInAction() {
