@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth, signIn, signOut } from "./auth";
 import { supabase } from "./supabase";
+import { getBookings } from "./data-service";
 
 // type formDataProps = {
 //   fullName: string;
@@ -77,7 +78,7 @@ export async function updateGuest(formData: FormData) {
   // Example: you likely want something like this
   // await updateGuestInDB(session.user.email, updateData);
 
-  revalidatePath("/account")
+  revalidatePath("/account");
   // revalidatePath("/account/profile")
 }
 
@@ -87,4 +88,32 @@ export async function signInAction() {
 
 export async function signOutAction() {
   await signOut({ redirectTo: "/" });
+}
+
+export async function deleteReservation(bookingId: number) {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    throw new Error("You must be logged in");
+  }
+
+  const guestBookings = await getBookings(!session?.user.guestId)
+  const guestBookingsIds = guestBookings.map((booking)=>booking.id)
+
+  if(!guestBookingsIds.includes(bookingId)) {
+    throw new Error("You are not allowed to delete this booking")
+  }
+
+  const { error } = await supabase
+    .from("bookings")
+    .delete()
+    .eq("id", bookingId);
+
+  if (error) {
+    console.log(error);
+    throw new Error("Booking could not be deleted");
+  }
+
+  // 🔥 THIS IS REQUIRED so UI updates
+  revalidatePath("/account/reservations");
 }
