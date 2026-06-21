@@ -97,11 +97,14 @@ export async function deleteReservation(bookingId: number) {
     throw new Error("You must be logged in");
   }
 
-  const guestBookings = await getBookings(!session?.user.guestId)
-  const guestBookingsIds = guestBookings.map((booking)=>booking.id)
+  // 🐛 ↓
+  // const guestBookings = await getBookings(!session?.user.guestId)
+  // 🛠 ↓
+  const guestBookings = await getBookings(session?.user.guestId);
+  const guestBookingsIds = guestBookings.map((booking) => booking.id);
 
-  if(!guestBookingsIds.includes(bookingId)) {
-    throw new Error("You are not allowed to delete this booking")
+  if (!guestBookingsIds.includes(bookingId)) {
+    throw new Error("You are not allowed to delete this booking");
   }
 
   const { error } = await supabase
