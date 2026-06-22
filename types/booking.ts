@@ -14,6 +14,7 @@ export type Booking = {
   numGuests: number;
   status: BookingStatus;
   created_at: string;
+  
   cabins: Cabin; // ← must be "cabins" to match Supabase
 };
 
