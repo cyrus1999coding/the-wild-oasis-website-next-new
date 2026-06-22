@@ -1,11 +1,18 @@
 "use client";
 
-import { BookingDates, Cabin } from "@/types";
+import { Cabin } from "@/types";
 import { Settings } from "@/types/settings";
-import { isWithinInterval } from "date-fns";
+import {
+  differenceInDays,
+  isPast,
+  isSameDay,
+  isWithinInterval,
+} from "date-fns";
 import { DayPicker, DateRange } from "react-day-picker";
 import "react-day-picker/dist/style.css";
 import { useReservation } from "./ReservationContext";
+
+type BookingDates = Date[];
 
 function isAlreadyBooked(range: DateRange | undefined, datesArr: Date[]) {
   return (
@@ -29,10 +36,24 @@ type DateSelectorProps = {
 function DateSelector({ settings, bookedDates, cabin }: DateSelectorProps) {
   const { range, setRange, resetRange } = useReservation();
 
-  const regularPrice = 23;
-  const discount = 23;
-  const numNights = 23;
-  const cabinPrice = 23;
+  const displayRange = isAlreadyBooked(range, bookedDates) ? {} : range;
+
+  // const regularPrice = 23;
+  // const discount = 23;
+  // const numNights = 23;
+  // const cabinPrice = 23;
+
+  const { regularPrice, discount } = cabin;
+  // const numNights =
+  //   range?.from && range?.to ? differenceInDays(range.to, range.from) : 0;
+  const numNights =
+    range?.from && range?.to
+      ? differenceInDays(displayRange?.to, displayRange?.from)
+      : 0;
+
+  const cabinDiscount = discount ?? 0;
+
+  const cabinPrice = numNights * (regularPrice - cabinDiscount);
 
   const { minBookingLength, maxBookingLength } = settings;
 
@@ -41,7 +62,8 @@ function DateSelector({ settings, bookedDates, cabin }: DateSelectorProps) {
       <DayPicker
         className="pt-12 place-self-center"
         mode="range"
-        selected={range}
+        // selected={range}
+        selected={displayRange}
         onSelect={(selected) => setRange(selected)}
         // min={minBookingLength + 1}
         // max={maxBookingLength}
@@ -50,14 +72,20 @@ function DateSelector({ settings, bookedDates, cabin }: DateSelectorProps) {
         hidden={{ before: new Date() }}
         captionLayout="dropdown"
         numberOfMonths={2}
+        disabled={(curDate) =>
+          isPast(curDate) ||
+          bookedDates.some((date) => isSameDay(date, curDate))
+        }
       />
 
       <div className="flex items-center justify-between px-8 bg-accent-500 text-primary-800 h-18">
         <div className="flex items-baseline gap-6">
           <p className="flex gap-2 items-baseline">
-            {discount > 0 ? (
+            {cabinDiscount > 0 ? (
               <>
-                <span className="text-2xl">${regularPrice - discount}</span>
+                <span className="text-2xl">
+                  ${regularPrice - cabinDiscount}
+                </span>
                 <span className="line-through font-semibold text-primary-700">
                   ${regularPrice}
                 </span>

@@ -14,9 +14,14 @@ export type Booking = {
   numGuests: number;
   status: BookingStatus;
   created_at: string;
-  
+
   cabins: Cabin; // ← must be "cabins" to match Supabase
 };
+
+export type BookingDates = {
+  startDate: string;
+  endDate: string;
+}[];
 
 // For the list view (what your current query returns)
 
