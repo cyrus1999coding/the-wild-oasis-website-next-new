@@ -92,6 +92,10 @@ export async function signOutAction() {
 }
 
 export async function deleteReservation(bookingId: number) {
+  // await new Promise((res) => setTimeout(res, 2000));
+
+  // throw new Error("testing ");
+
   const session = await auth();
 
   if (!session?.user?.email) {
@@ -160,8 +164,8 @@ export async function updateBooking(formData: FormData) {
     throw new Error("Booking could not be updated");
   }
 
-  revalidatePath(`account/reservations/edit/${bookingId}`)
-  revalidatePath("account/reservations")
+  revalidatePath(`account/reservations/edit/${bookingId}`);
+  revalidatePath("account/reservations");
 
-  redirect("/account/reservations")
+  redirect("/account/reservations");
 }
